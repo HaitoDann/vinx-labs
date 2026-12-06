@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VinX Labs — Lévitation</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vitrine produit, calme et spectaculaire
+   IDEA: chaque logiciel est un objet en lévitation devant son propre logo géant
+   PICTURE: logo en dégradé plein fond + fenêtres 3D qui coulissent
+   COLOUR and TYPE: un thème par projet (Nilo bleu nuit, VinX OS vert profond) ; IBM Plex
+   LAYOUT: une section plein écran par projet, défilement vertical aimanté, carrousel horizontal */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#0B0E10;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#pages{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.proj{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;
+ background:radial-gradient(90% 70% at 50% 115%,var(--c2),transparent 60%),radial-gradient(70% 60% at 50% 35%,var(--bg2),var(--bg))}
+.bglogo{position:absolute;left:50%;top:46%;width:min(92vw,980px);aspect-ratio:var(--ar);translate:-50% -50%;
+ background:linear-gradient(135deg,var(--g1),var(--g2) 55%,transparent 100%);opacity:.35;
+ -webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;
+ transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s;transform:scale(.85) rotate(-4deg)}
+.proj.on .bglogo{transform:none}
+.proj::after{content:"";position:absolute;inset:0;background:radial-gradient(transparent 50%,rgba(0,0,0,.55));pointer-events:none}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:18px max(4vw,16px);font-size:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-right:auto}
+.logo i{width:30px;height:22px;background:currentColor;-webkit-mask:url(img/vinx-logo.svg) center/contain no-repeat;mask:url(img/vinx-logo.svg) center/contain no-repeat}
+header a{color:inherit;text-decoration:none;opacity:.8}
+.cta{opacity:1!important;background:var(--acc,#10DD8C);color:var(--accfg,#06130D)!important;padding:8px 16px;border-radius:999px;font-weight:500;transition:background .8s}
+@media(max-width:640px){header a:not(.cta){display:none}}
+/* carrousel */
+.track{position:absolute;inset:12% 0 24%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:1400px;padding:0 calc(50% - min(31vw,330px))}
+.track::-webkit-scrollbar{display:none}
+.shot{flex:none;width:min(62vw,660px);scroll-snap-align:center;display:grid;place-items:center;padding:0 1vw}
+.shot figure{margin:0;width:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;transform-style:preserve-3d}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 50px 70px -30px #000,0 0 0 1px rgba(255,255,255,.14);user-select:none;-webkit-user-drag:none}
+.shot figcaption{text-align:center;font-size:14px;margin-top:14px;opacity:0;transition:opacity .4s}
+.shot.mid figcaption{opacity:.85}
+.shot.mid figure{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -12px}}
+.ped{position:absolute;left:50%;bottom:21%;width:min(48vw,500px);height:46px;translate:-50% 0;border-radius:50%;
+ background:radial-gradient(closest-side,var(--g1),transparent);opacity:.6;filter:blur(10px);pointer-events:none}
+.ped::before{content:"";position:absolute;inset:14px 14%;border:2px solid var(--g1);border-radius:50%}
+.info{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:5%;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.info h2{font-size:clamp(34px,5.5vw,60px);line-height:1;margin:0}
+.info p{margin:6px 0 0;opacity:.75;max-width:46ch}
+.info .t{margin-right:auto}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);font-size:20px}
+.ctl span{font:500 13px "IBM Plex Mono";opacity:.7;min-width:44px;text-align:center}
+.side{position:fixed;right:max(2vw,10px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:10px}
+.side button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.side button i{width:4px;height:22px;border-radius:2px;background:rgba(255,255,255,.3);transition:.4s}
+.side button[aria-current=true] i{height:40px;background:#fff}
+.hint{position:absolute;left:50%;bottom:1.5%;translate:-50% 0;font-size:12px;opacity:.55}
+.soon .track{display:none}
+.soon .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+.soon h2{font-size:clamp(34px,5.5vw,60px);margin:0 0 8px;line-height:1}
+@media(max-width:640px){.track{inset:14% 0 30%;padding:0 9vw}.shot{width:82vw}.ped{bottom:28%}.info{bottom:4%}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#pages{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><span class="logo"><i></i>VinX Labs</span><a href="#nilo">Nilo</a><a href="#vinx-os">VinX OS</a><a href="#suite">À propos</a><a class="cta" href="#nilo">Télécharger</a></header>
+<div id="pages"></div>
+<nav class="side" id="side" aria-label="Projets"></nav>
+<script>
+{
+const P=[
+ {id:"nilo",n:"Nilo",d:"Gestion de projets simple : tableau de bord, kanban, Gantt et calendrier. Gratuit pour les particuliers.",
+  bg:"#07111d",bg2:"#0f2a47",c2:"#1A6DB355",g1:"#4C9BE8",g2:"#1A6DB3",acc:"#8DBBEA",accfg:"#0b1a2b",logo:"img/logo-nilo.webp",ar:"1/1",
+  s:[["n-dash-fr-dark","Tableau de bord"],["n-kanban-fr-dark","Kanban"],["n-gantt-fr-dark","Diagramme de Gantt"],["n-cal-fr-dark","Calendrier"],["n-list-fr-dark","Liste des tâches"]]},
+ {id:"vinx-os",n:"VinX OS",d:"Un système clair et rapide, pensé en France. Bureau, centre de contrôle, mises à jour sans friction.",
+  bg:"#04140d",bg2:"#0b3a26",c2:"#10DD8C44",g1:"#10DD8C",g2:"#0a8f5a",acc:"#10DD8C",accfg:"#06130D",logo:"img/vinx-logo.svg",ar:"1572/1130",
+  s:[["v-bureau-dark","Bureau"],["v-cc-dark","Centre de contrôle"],["v-app-dark","Applications"],["v-calendrier-dark","Calendrier"],["v-net-dark","Réseau"],["v-maj-dark","Mises à jour"]]},
+ {id:"suite",n:"La suite",d:"Le prochain logiciel du labo est en préparation.",bg:"#121212",bg2:"#26221c",c2:"#e8b04a33",g1:"#e8b04a",g2:"#a8753a",acc:"#e8b04a",accfg:"#1b1307",logo:"img/vinx-logo.svg",ar:"1572/1130",s:[]}
+];
+const $=id=>document.getElementById(id),pages=$('pages');
+pages.innerHTML=P.map((p,k)=>`<section class="proj ${p.s.length?'':'soon'}" id="${p.id}" data-k="${k}" style="--bg:${p.bg};--bg2:${p.bg2};--c2:${p.c2};--g1:${p.g1};--g2:${p.g2};--logo:url(${p.logo});--ar:${p.ar}">
+ <div class="bglogo"></div>
+ ${p.s.length?`<div class="ped"></div><div class="track" tabindex="0" aria-label="Captures de ${p.n}">${p.s.map(s=>`<div class="shot"><figure><img src="img/${s[0]}.webp" alt="${p.n} : ${s[1]}" draggable="false"><figcaption>${s[1]}</figcaption></figure></div>`).join('')}</div>
+ <div class="info"><div class="t"><h2>${p.n}</h2><p>${p.d}</p></div><div class="ctl"><button class="pv" aria-label="Vue précédente">‹</button><span class="ct"></span><button class="nx" aria-label="Vue suivante">›</button></div></div>
+ ${k===0?'<div class="hint">Faites défiler vers le bas pour changer de projet</div>':''}`
+ :`<div class="center"><div><h2>${p.n}</h2><p style="opacity:.75">${p.d}</p></div></div>`}
+</section>`).join('');
+$('side').innerHTML=P.map(p=>`<button data-id="${p.id}" aria-label="${p.n}"><i></i></button>`).join('');
+const secs=[...pages.children];
+// carrousels 3D
+secs.forEach(sec=>{const tr=sec.querySelector('.track');if(!tr)return;const shots=[...tr.children],ct=sec.querySelector('.ct');
+ const upd=()=>{const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;
+  shots.forEach((s,i)=>{const d=(s.offsetLeft+s.offsetWidth/2-mid)/s.offsetWidth,a=Math.min(Math.abs(d),2.5);
+   if(Math.abs(d)<bd){bd=Math.abs(d);best=i}
+   s.querySelector('figure').style.transform=`translateZ(${-a*220}px) rotateY(${-Math.max(-2.5,Math.min(2.5,d))*24}deg) rotateZ(${d*3}deg)`;
+   s.querySelector('figure').style.filter=`brightness(${1-a*.28})`});
+  shots.forEach((s,i)=>s.classList.toggle('mid',i===best));ct.textContent=`${best+1} / ${shots.length}`;tr.dataset.i=best};
+ const go=k=>{const i=Math.max(0,Math.min(shots.length-1,+(tr.dataset.i||0)+k));shots[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+ tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+ sec.querySelector('.pv').onclick=()=>go(-1);sec.querySelector('.nx').onclick=()=>go(1);
+ shots.forEach((s,i)=>s.onclick=()=>s.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}));
+ // glisser à la souris
+ let dn=null;tr.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')dn={x:e.clientX,l:tr.scrollLeft}});
+ addEventListener('pointermove',e=>{if(dn){tr.style.scrollSnapType='none';tr.scrollLeft=dn.l-(e.clientX-dn.x)}});
+ addEventListener('pointerup',()=>{if(dn){dn=null;tr.style.scrollSnapType='';}});
+ // molette horizontale (trackpad) reste au carrousel ; ←/→
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+ sec.go=go;new ResizeObserver(upd).observe(tr);upd()});
+// projet actif : thème + menu
+const head=document.querySelector('header');
+const setOn=sec=>{secs.forEach(s=>s.classList.toggle('on',s===sec));const p=P[+sec.dataset.k];
+ head.style.setProperty('--acc',p.acc);head.style.setProperty('--accfg',p.accfg);
+ document.querySelectorAll('#side button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===p.id));
+ document.querySelector('meta[name=viewport]');document.title='VinX Labs — '+p.n};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setOn(e.target)}),{root:pages,threshold:.6});
+secs.forEach(s=>io.observe(s));
+document.querySelectorAll('#side button,header a[href^="#"]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();$(b.dataset.id||b.getAttribute('href').slice(1)).scrollIntoView()}));
+// clavier global : ←/→ dans le projet affiché
+addEventListener('keydown',e=>{if(e.target.closest('.track'))return;const s=document.querySelector('.proj.on');if(s&&s.go){if(e.key==='ArrowRight')s.go(1);if(e.key==='ArrowLeft')s.go(-1)}});
+// une molette = un projet
+let lock=0;pages.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(lock||Math.abs(e.deltaY)<8)return;
+ const k=+document.querySelector('.proj.on').dataset.k+(e.deltaY>0?1:-1);if(secs[k]){lock=1;secs[k].scrollIntoView();setTimeout(()=>lock=0,900)}},{passive:false});
+addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!=='PageDown'&&e.key!=='PageUp')return;e.preventDefault();const k=+document.querySelector('.proj.on').dataset.k+(/Down/.test(e.key)?1:-1);secs[k]&&secs[k].scrollIntoView()});
+const h=location.hash.slice(1);if(h&&$(h))$(h).scrollIntoView({behavior:'instant'});
+}
+</script>
+</body>
+</html>
