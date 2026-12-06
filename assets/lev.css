@@ -1,0 +1,57 @@
+/* VinX Labs — vitrine « Lévitation » de l'accueil.
+   Un panneau plein écran par produit, toujours sombre, logo géant en dégradé en fond,
+   captures en 3D dans un défilement horizontal natif. Défilement vertical aimanté (proximity). */
+html:has(.lev){scroll-snap-type:y proximity}
+.lev{background:#0B0E10;color:#E8ECEA;color-scheme:dark}
+.lev-p{position:relative;--hh:60px;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));scroll-margin-top:calc(var(--hh) - 18px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+ scroll-snap-align:start;padding:clamp(20px,3vw,40px) var(--pad);
+ background:radial-gradient(90% 60% at 50% 112%,var(--c2),transparent 60%),radial-gradient(70% 60% at 50% 35%,var(--b2),var(--b1))}
+.lev-p::after{content:"";position:absolute;inset:0;background:radial-gradient(transparent 55%,rgba(0,0,0,.5));pointer-events:none}
+.lev-logo{position:absolute;left:50%;top:42%;width:min(92vw,980px);max-height:88%;aspect-ratio:var(--ar);translate:-50% -50%;pointer-events:none;
+ background:linear-gradient(135deg,var(--g1),var(--g2) 55%,transparent);opacity:.32;
+ -webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;
+ transform:scale(.88) rotate(-4deg);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.lev-p.on .lev-logo{transform:none}
+.lev-ped{position:absolute;left:50%;bottom:calc(var(--infoh,200px) + 2vh);width:min(48vw,500px);height:46px;translate:-50% 0;border-radius:50%;pointer-events:none;
+ background:radial-gradient(closest-side,var(--g1),transparent);opacity:.55;filter:blur(10px)}
+.lev-ped::before{content:"";position:absolute;inset:14px 14%;border:2px solid var(--g1);border-radius:50%}
+.lev-track{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:1400px;
+ margin:0 calc(-1 * var(--pad));padding:1vh calc(50vw - var(--sw) / 2) 5vh;flex:1;align-items:center;outline-offset:-4px}
+.lev-track::-webkit-scrollbar{display:none}
+.lev{--sw:min(56vw,660px,calc((100svh - 500px) * 1.6))}
+.lev-s{flex:none;width:var(--sw);margin:0;padding:0 1vw;scroll-snap-align:center;cursor:zoom-in}
+.lev-s>div{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;transform-style:preserve-3d}
+.lev-s img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;background:#15181A;
+ box-shadow:0 50px 70px -30px #000,0 0 0 1px rgba(255,255,255,.14);user-select:none;-webkit-user-drag:none}
+.lev-s figcaption{text-align:center;font-size:14px;margin-top:14px;opacity:0;transition:opacity .4s}
+.lev-s.mid figcaption{opacity:.85}
+@media (prefers-reduced-motion:no-preference){.lev-s.mid>div{animation:lev-fl 5s ease-in-out infinite}}
+@keyframes lev-fl{50%{translate:0 -12px}}
+.lev-info{position:relative;z-index:2;display:flex;align-items:flex-end;gap:20px 32px;flex-wrap:wrap}
+.lev-info>div:first-child{margin-right:auto;max-width:620px}
+.lev-info h2{font-size:clamp(36px,5.5vw,60px);line-height:1;color:#fff}
+.lev-info p{margin:8px 0 0;color:#A8B2AD}
+.lev .ctas{margin-top:16px}
+.lev .btn{background:var(--g1);color:var(--fgb)}
+.lev .lnk{color:#fff}
+.lev .meta{color:#A8B2AD}
+.lev-ctl{display:flex;align-items:center;gap:10px}
+.lev-ctl button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer}
+.lev-ctl button:hover{background:rgba(255,255,255,.14)}
+.lev-ctl span{font:500 13px "IBM Plex Mono",monospace;color:#A8B2AD;min-width:46px;text-align:center}
+.lev :focus-visible{outline-color:#fff}
+.lev-soon{justify-content:center;text-align:center}
+.lev-soon .lev-info{justify-content:center}.lev-soon .lev-info>div:first-child{margin:0 auto}
+.lev-side{position:fixed;right:max(1vw,6px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:4px;transition:opacity .3s}
+.lev-side[hidden]{display:flex;opacity:0;pointer-events:none}
+.lev-side a{width:36px;height:36px;display:grid;place-items:center}
+.lev-side a i{width:4px;height:20px;border-radius:2px;background:rgba(255,255,255,.35);transition:.4s;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.lev-side a[aria-current=true] i{height:38px;background:#fff}
+.lev-box{border:0;padding:0;background:transparent;max-width:min(94vw,1600px);max-height:92vh}
+.lev-box::backdrop{background:rgba(0,0,0,.85)}
+.lev-box img{display:block;max-width:100%;max-height:86vh;border-radius:10px}
+.lev-box p{color:#fff;text-align:center;margin:10px 0 0}
+.lev-box button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px;cursor:pointer}
+@media (max-width:700px){
+ .lev{--sw:82vw}.lev-p{--hh:96px}.lev-track{padding-inline:9vw}
+ .lev-ctl{width:100%;justify-content:center}.lev-side{display:none}}
