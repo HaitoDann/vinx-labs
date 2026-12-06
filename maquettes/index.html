@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VinX Labs — Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: studio logiciel français, sobre, précis, un peu joueur
+   IDEA: une vitrine de produits physiques — on présente les logiciels comme des objets
+   PICTURE: chaque concept est une maquette plein écran du hero du site
+   COLOUR and TYPE: noir #0B0E10, vert VinX #10DD8C, bleu Nilo #1A6DB3 ; IBM Plex (police du site)
+   LAYOUT: barre de choix des concepts, puis un navigateur factice qui contient la maquette */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F3,#0E1113);--ink:light-dark(#06130D,#E8ECEA);--mut:light-dark(#4A5651,#A8B2AD);--line:light-dark(#D3D9D6,#2A3033);--g:#10DD8C;--b:#1A6DB3;--b2:#8DBBEA}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+header.top{padding:28px max(5vw,16px) 8px;max-width:1340px;margin:auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mut);max-width:68ch;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:20px max(5vw,16px) 0;max-width:1340px;margin:auto}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1340px;margin:auto;padding:16px max(5vw,16px) 48px}
+.note{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin:0 0 16px}
+.note h2{font-size:24px;line-height:1.15;margin:0 0 6px}.note p{margin:0;color:var(--mut)}
+.note ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+@media(max-width:760px){.note{grid-template-columns:1fr}}
+/* faux navigateur */
+.win{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.5);background:#0B0E10}
+.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#16191C;color:#8a9490;font:500 12px "IBM Plex Mono",monospace}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#3a4044}.chrome span{margin-left:12px;background:#0B0E10;padding:3px 12px;border-radius:6px}
+.stage{position:relative;height:clamp(560px,72vh,760px);overflow:hidden;color:#E8ECEA}
+.view{display:none}.view.on{display:block}
+.nav{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:22px;padding:18px 28px;z-index:5;font-size:14px}
+.nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-right:auto}
+.nav .logo img{width:30px}.nav a{color:inherit;opacity:.75;text-decoration:none}
+.nav .cta{opacity:1;background:var(--g);color:#06130D;padding:8px 14px;border-radius:999px;font-weight:500}
+@media(max-width:700px){.nav a:not(.cta){display:none}}
+.arrow{position:absolute;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:20px;z-index:6;backdrop-filter:blur(6px)}
+.arrow.l{left:20px}.arrow.r{right:20px}
+
+/* ---------- 1. Lévitation ---------- */
+#v1 .stage{background:radial-gradient(120% 80% at 50% 110%,var(--tint,#10DD8C33),transparent 60%),radial-gradient(60% 50% at 50% 40%,#1a2226,#0B0E10)}
+.ring{position:absolute;inset:0;perspective:1400px}
+.card3d{position:absolute;left:50%;top:44%;width:min(46vw,520px);aspect-ratio:16/10;margin:calc(min(46vw,520px)*-.31) 0 0 calc(min(46vw,520px)*-.5);border-radius:12px;overflow:hidden;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;box-shadow:0 40px 60px -20px #000,0 0 0 1px rgba(255,255,255,.12);background:#111 center/cover}
+.card3d::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 40%)}
+.card3d.soon{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#15191b 0 12px,#191e20 12px 24px);font:500 13px "IBM Plex Mono";color:#7d8a85}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -12px}}
+.pedestal{position:absolute;left:50%;bottom:13%;width:min(44vw,460px);height:60px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,var(--tc,#10DD8C) ,transparent);opacity:.55;filter:blur(8px)}
+.pedestal::before{content:"";position:absolute;inset:18px 12%;border-radius:50%;border:2px solid var(--tc,#10DD8C);filter:blur(0)}
+.ptitle{position:absolute;left:0;right:0;bottom:4%;text-align:center}
+.ptitle b{display:block;font-size:clamp(30px,5vw,52px);line-height:1}
+.ptitle span{color:#A8B2AD;font-size:15px}
+.dots{position:absolute;bottom:20px;right:28px;display:flex;gap:6px}.dots i{width:22px;height:3px;background:#ffffff33;border-radius:2px}.dots i.on{background:var(--tc)}
+
+/* ---------- 2. Le Labo ---------- */
+#v2 .stage{background:linear-gradient(#0B0E10 0 62%,#14181a 62%)}
+.lab{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;padding:80px 6% 40px;gap:4%}
+.lab h3{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lab p{color:#A8B2AD;margin:0 0 20px;max-width:42ch}
+.rack{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,3vw,34px);padding-bottom:12%}
+.rack::after{content:"";position:absolute;left:4%;right:4%;bottom:10%;height:16px;border-radius:4px;background:linear-gradient(#2b3236,#1b2023);box-shadow:0 20px 30px -10px #000}
+.vial{position:relative;width:clamp(54px,7vw,84px);height:clamp(220px,40vh,330px);border:2px solid rgba(255,255,255,.35);border-top:none;border-radius:0 0 50px 50px;background:rgba(255,255,255,.04);cursor:pointer;transition:transform .5s;padding:0;color:inherit;z-index:1}
+.vial::before{content:"";position:absolute;top:-8px;left:-8px;right:-8px;height:12px;border-radius:6px;background:#3a4246}
+.vial .liq{position:absolute;inset:auto 4px 4px;height:var(--h);border-radius:0 0 44px 44px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 0 40px var(--c);transition:height .8s}
+.vial .liq::before{content:"";position:absolute;top:-5px;left:0;right:0;height:10px;border-radius:50%;background:color-mix(in srgb,var(--c) 70%,#fff)}
+.vial .bub{position:absolute;bottom:20%;left:40%;width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.6);animation:bub 3s infinite}
+@keyframes bub{to{transform:translateY(-140px);opacity:0}}
+.vial em{position:absolute;bottom:-46px;left:50%;translate:-50% 0;font:500 12px "IBM Plex Mono";white-space:nowrap;font-style:normal;color:#A8B2AD}
+.vial.on{transform:translateY(-26px)}.vial.on em{color:#fff}
+.vial.on .liq{height:calc(var(--h) + 12%)}
+.labshot{border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -20px #000,0 0 0 1px rgba(255,255,255,.1);aspect-ratio:16/10;background:#111 center/cover;margin-bottom:16px;transition:box-shadow .6s}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--c,#10DD8C);color:#06130D;font-weight:500;border:0}
+@media(max-width:760px){.lab{grid-template-columns:1fr;padding-top:70px}.labshot{display:none}.rack{height:300px}}
+
+/* ---------- 3. Boîtiers ---------- */
+#v3 .stage{background:#E9E6DF;color:#06130D}
+#v3 .nav .cta{background:#06130D;color:#fff}
+.shelf{position:absolute;left:0;right:0;top:20%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,22px);perspective:1600px;padding:0 4%}
+.shelf::after{content:"";position:absolute;left:3%;right:3%;bottom:-18px;height:18px;background:#c9c3b6;box-shadow:0 18px 26px -12px rgba(0,0,0,.4)}
+.box{position:relative;width:clamp(60px,9vw,120px);height:clamp(220px,38vh,330px);transform-style:preserve-3d;transform:rotateY(62deg);transition:transform .7s cubic-bezier(.2,.8,.2,1),width .7s;border:0;padding:0;background:none}
+.box .face{position:absolute;inset:0;border-radius:4px;background:var(--c);display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;overflow:hidden;box-shadow:inset -10px 0 20px rgba(0,0,0,.25)}
+.box .face b{font-size:clamp(18px,2.2vw,28px);line-height:1;writing-mode:vertical-rl;rotate:180deg;align-self:flex-start}
+.box .face small{font:500 11px "IBM Plex Mono";opacity:.8}
+.box .face .shot{display:none;height:52%;border-radius:4px;background:#111 center/cover;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.box.on{transform:rotateY(-8deg) translateZ(80px);width:clamp(200px,26vw,320px)}
+.box.on .face b{writing-mode:horizontal-tb;rotate:0deg}.box.on .face .shot{display:block}
+.box.on .face{box-shadow:0 40px 60px -20px rgba(0,0,0,.5)}
+.boxinfo{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 16px}
+.boxinfo b{font-size:clamp(24px,3.4vw,38px);display:block;line-height:1.1}.boxinfo span{color:#4A5651}
+
+/* ---------- 4. Bureau ---------- */
+#v4 .stage{background:radial-gradient(80% 70% at 70% 20%,#0f3d2c,transparent),radial-gradient(70% 60% at 10% 90%,#12304f,transparent),#0B0E10}
+.desk{position:absolute;inset:0}
+.wn{position:absolute;width:min(46%,480px);border-radius:10px;overflow:hidden;background:#15181a;box-shadow:0 30px 60px -20px #000,0 0 0 1px rgba(255,255,255,.1);touch-action:none}
+.wn .bar{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:12px;color:#A8B2AD;cursor:grab;background:#1d2124}
+.wn .bar i{width:10px;height:10px;border-radius:50%;background:#e45b4f}.wn .bar i+i{background:#e9b949}.wn .bar i+i+i{background:#4fc06a}
+.wn .bar span{margin-left:8px}
+.wn .img{aspect-ratio:16/10;background:center/cover}
+.hello{position:absolute;left:6%;top:18%;max-width:440px}
+.hello h3{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.hello p{color:#A8B2AD;margin:0}
+.dock{position:absolute;left:50%;bottom:18px;translate:-50% 0;display:flex;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);z-index:50}
+.dock button{width:52px;height:52px;border-radius:13px;border:0;display:grid;place-items:center;transition:transform .2s;color:#fff;font-weight:700}
+.dock button:hover{transform:translateY(-8px) scale(1.12)}
+.dock img{width:30px}
+@media(max-width:700px){.wn{width:78%}.hello{top:12%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{color:var(--mut);font-size:14px;padding:0 max(5vw,16px) 40px;max-width:1340px;margin:auto}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Quatre façons de présenter les produits VinX Labs</h1>
+<p class="lede">Inspiré de la vitrine de canettes en lévitation : chaque concept transforme vos logiciels en objets qu’on manipule. Les maquettes sont interactives (flèches, clics, glisser-déposer) et utilisent vos vraies captures de Nilo et VinX OS.</p>
+</header>
+<div class="tabs" role="tablist">
+<button role="tab" data-v="v1" aria-selected="true">1 · Lévitation</button>
+<button role="tab" data-v="v2" aria-selected="false">2 · Le Labo</button>
+<button role="tab" data-v="v3" aria-selected="false">3 · Boîtiers</button>
+<button role="tab" data-v="v4" aria-selected="false">4 · Bureau VinX</button>
+</div>
+<main>
+
+<section class="view on" id="v1">
+<div class="note"><div><h2>Lévitation : la vitrine qui tourne</h2><p>La transposition directe de la référence. Les fenêtres des logiciels flottent en arc, inclinées en 3D ; celle du centre se pose au-dessus d’un socle lumineux qui prend la couleur du produit. Les emplacements « bientôt » annoncent les prochains logiciels.</p></div>
+<ul><li>Navigation : flèches, clavier ← →, clic sur une fenêtre</li><li>Le fond se teinte en vert (VinX OS) ou en bleu (Nilo)</li><li>Idéal en page d’accueil, impact immédiat</li></ul></div>
+<div class="win"><div class="chrome"><i></i><i></i><i></i><span>vinxlabs.fr</span></div>
+<div class="stage" id="s1">
+<nav class="nav"><span class="logo"><img src="img/vinx-logo.svg" alt="">VinX Labs</span><a href="#v1">Produits</a><a href="#v1">À propos</a><a class="cta" href="#v1">Télécharger</a></nav>
+<div class="ring" id="ring"></div>
+<div class="pedestal"></div>
+<div class="ptitle"><b id="pt"></b><span id="ps"></span></div>
+<div class="dots" id="dots"></div>
+<button class="arrow l" id="p1" aria-label="Produit précédent">‹</button><button class="arrow r" id="n1" aria-label="Produit suivant">›</button>
+</div></div>
+</section>
+
+<section class="view" id="v2">
+<div class="note"><div><h2>Le Labo : un produit, une fiole</h2><p>Le nom « Labs » pris au pied de la lettre. Chaque logiciel est une fiole d’une couleur dans un portoir ; on en choisit une, elle se soulève, bouillonne, et la capture du produit s’affiche à côté avec sa couleur. Les fioles vides sont les projets en cours.</p></div>
+<ul><li>Identité forte et mémorable, propre à VinX Labs</li><li>Se décline bien en animation de chargement</li><li>La hauteur du liquide peut indiquer l’avancement</li></ul></div>
+<div class="win"><div class="chrome"><i></i><i></i><i></i><span>vinxlabs.fr</span></div>
+<div class="stage">
+<nav class="nav"><span class="logo"><img src="img/vinx-logo.svg" alt="">VinX Labs</span><a href="#v2">Le labo</a><a href="#v2">À propos</a><a class="cta" href="#v2">Télécharger</a></nav>
+<div class="lab"><div><div class="labshot" id="lshot"></div><h3 id="lt"></h3><p id="ld"></p><button class="btn" id="lb">Découvrir</button></div>
+<div class="rack" id="rack"></div></div>
+</div></div>
+</section>
+
+<section class="view" id="v3">
+<div class="note"><div><h2>Boîtiers : l’étagère à logiciels</h2><p>Un clin d’œil aux boîtes de logiciels d’autrefois. Sur l’étagère, on ne voit que les tranches colorées ; un clic fait pivoter la boîte, qui montre sa face avec la capture. Fond papier clair, chaleureux : dit « logiciels qu’on possède, sans abonnement ».</p></div>
+<ul><li>Porte le message « achat unique, pas d’abonnement »</li><li>Ajouter un produit = ajouter une boîte</li><li>Fonctionne bien en version claire</li></ul></div>
+<div class="win"><div class="chrome"><i></i><i></i><i></i><span>vinxlabs.fr</span></div>
+<div class="stage">
+<nav class="nav"><span class="logo"><img src="img/vinx-logo.svg" alt="" style="filter:brightness(.35)">VinX Labs</span><a href="#v3">Produits</a><a href="#v3">À propos</a><a class="cta" href="#v3">Télécharger</a></nav>
+<div class="shelf" id="shelf"></div>
+<div class="boxinfo"><b id="bt"></b><span id="bs"></span></div>
+</div></div>
+</section>
+
+<section class="view" id="v4">
+<div class="note"><div><h2>Bureau VinX : le site est un système</h2><p>La page d’accueil devient un bureau, dans l’esprit de VinX OS. Les produits s’ouvrent dans des fenêtres qu’on déplace et superpose ; le dock en bas lance chaque logiciel. Le visiteur essaie l’ambiance avant de télécharger.</p></div>
+<ul><li>Fenêtres déplaçables à la souris ou au doigt</li><li>Clic sur une icône du dock : la fenêtre passe devant</li><li>Vitrine naturelle pour VinX OS</li></ul></div>
+<div class="win"><div class="chrome"><i></i><i></i><i></i><span>vinxlabs.fr</span></div>
+<div class="stage">
+<nav class="nav"><span class="logo"><img src="img/vinx-logo.svg" alt="">VinX Labs</span><a href="#v4">Produits</a><a href="#v4">À propos</a><a class="cta" href="#v4">Télécharger</a></nav>
+<div class="desk" id="desk"><div class="hello"><h3>Des logiciels simples, sans abonnement.</h3><p>Glissez les fenêtres, ouvrez-les depuis le dock.</p></div></div>
+<div class="dock" id="dock"></div>
+</div></div>
+</section>
+</main>
+<footer>Maquettes de concept. Les produits « bientôt » sont des emplacements fictifs.</footer>
+
+<script>
+{
+const P=[
+ {n:"Nilo",s:"Gestion de projets · tableaux, Gantt, calendrier",c:"#1A6DB3",img:"img/n-dash-fr-dark.webp",logo:"img/logo-nilo.webp",h:"62%"},
+ {n:"VinX OS",s:"Un système clair et rapide",c:"#10DD8C",img:"img/v-bureau-dark.webp",logo:"img/vinx-logo.svg",h:"78%"},
+ {n:"Nilo Kanban",s:"Vos tâches en colonnes, en un glisser",c:"#4C9BE8",img:"img/n-kanban-fr-dark.webp",logo:"img/logo-nilo.webp",h:"48%"},
+ {n:"Centre de contrôle",s:"Tous les réglages de VinX OS au même endroit",c:"#0FB577",img:"img/v-cc-dark.webp",logo:"img/vinx-logo.svg",h:"70%"},
+ {n:"Bientôt",s:"Le prochain logiciel du labo",c:"#59646a",img:"",h:"14%"}
+];
+const $=id=>document.getElementById(id);
+// onglets + hash
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(v){if(!$(v))v='v1';tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v))}
+tabs.forEach(t=>t.onclick=()=>{location.hash=t.dataset.v;show(t.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+
+// 1. lévitation
+let i1=0;const ring=$('ring');
+ring.innerHTML=P.map((p,i)=>`<div class="card3d ${p.img?'':'soon'}" data-i="${i}" style="${p.img?`background-image:url(${p.img})`:''}">${p.img?'':'BIENTÔT'}</div>`).join('');
+$('dots').innerHTML=P.map(()=>'<i></i>').join('');
+const cards=[...ring.children];
+function r1(){const N=P.length;cards.forEach((c,i)=>{let d=((i-i1)%N+N)%N;if(d>N/2)d-=N;const a=Math.abs(d);
+ c.style.transform=`translateX(${d*58}%) translateZ(${-a*260}px) rotateY(${-d*28}deg) rotateZ(${d*4}deg)`;
+ c.style.opacity=a>2?0:1-a*.18;c.style.filter=a?`brightness(${1-a*.3})`:'none';c.style.zIndex=10-a;c.classList.toggle('float',!a)});
+ const p=P[i1],st=$('s1');st.style.setProperty('--tint',p.c+'40');st.style.setProperty('--tc',p.c);$('pt').textContent=p.n;$('ps').textContent=p.s;
+ [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===i1))}
+const go1=k=>{i1=(i1+k+P.length)%P.length;r1()};
+$('p1').onclick=()=>go1(-1);$('n1').onclick=()=>go1(1);cards.forEach(c=>c.onclick=()=>{i1=+c.dataset.i;r1()});
+addEventListener('keydown',e=>{if(!$('v1').classList.contains('on'))return;if(e.key==='ArrowLeft')go1(-1);if(e.key==='ArrowRight')go1(1)});
+r1();
+
+// 2. labo
+const rack=$('rack');
+rack.innerHTML=P.map((p,i)=>`<button class="vial" data-i="${i}" style="--c:${p.c};--h:${p.h}" aria-label="${p.n}"><span class="liq"></span>${i<4?'<span class="bub"></span>':''}<em>${p.n}</em></button>`).join('');
+function r2(i){const p=P[i];[...rack.children].forEach((v,j)=>v.classList.toggle('on',j===i));
+ $('lshot').style.backgroundImage=p.img?`url(${p.img})`:'none';$('lshot').style.boxShadow=`0 30px 80px -20px ${p.c}`;
+ $('lt').textContent=p.img?p.n:'Une nouvelle formule mijote.';$('ld').textContent=p.s;$('lb').style.setProperty('--c',p.c);$('lb').textContent=p.img?'Découvrir '+p.n:'Être prévenu'}
+[...rack.children].forEach(v=>v.onclick=()=>r2(+v.dataset.i));r2(1);
+
+// 3. boîtiers
+const shelf=$('shelf');
+shelf.innerHTML=P.map((p,i)=>`<button class="box" data-i="${i}" aria-label="${p.n}"><span class="face" style="--c:${p.c}"><b>${p.n}</b>${p.img?`<span class="shot" style="background-image:url(${p.img})"></span>`:''}<small>VinX Labs · ${p.img?'licence à vie':'bientôt'}</small></span></button>`).join('');
+function r3(i){[...shelf.children].forEach((b,j)=>b.classList.toggle('on',j===i));$('bt').textContent=P[i].n;$('bs').textContent=P[i].s}
+[...shelf.children].forEach(b=>b.onclick=()=>r3(+b.dataset.i));r3(0);
+
+// 4. bureau
+const desk=$('desk');let z=10;
+const W=[{p:0,x:44,y:16},{p:1,x:30,y:40},{p:2,x:56,y:44}];
+W.forEach(w=>{const p=P[w.p],el=document.createElement('div');el.className='wn';el.style.left=w.x+'%';el.style.top=w.y+'%';el.style.zIndex=++z;
+ el.innerHTML=`<div class="bar"><i></i><i></i><i></i><span></span></div><div class="img" style="background-image:url(${p.img})"></div>`;
+ el.querySelector('span').textContent=p.n;desk.appendChild(el);w.el=el;
+ const bar=el.querySelector('.bar');
+ bar.addEventListener('pointerdown',e=>{el.style.zIndex=++z;bar.setPointerCapture(e.pointerId);const sx=e.clientX-el.offsetLeft,sy=e.clientY-el.offsetTop;
+  const mv=ev=>{el.style.left=Math.max(-200,ev.clientX-sx)+'px';el.style.top=Math.max(50,ev.clientY-sy)+'px'};
+  bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',()=>bar.removeEventListener('pointermove',mv),{once:true})});
+ el.addEventListener('pointerdown',()=>el.style.zIndex=++z)});
+$('dock').innerHTML=W.map((w,i)=>`<button data-i="${i}" style="background:${P[w.p].c}" aria-label="Ouvrir ${P[w.p].n}"><img src="${P[w.p].logo}" alt=""></button>`).join('');
+[...$('dock').children].forEach(b=>b.onclick=()=>{const el=W[+b.dataset.i].el;el.style.zIndex=++z;el.animate([{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:250})});
+}
+</script>
+</body>
+</html>
