@@ -13,7 +13,7 @@
     if (!tr) return;
     var shots = Array.prototype.slice.call(tr.children);
     var ct = p.querySelector(".lev-ctl span");
-    var cur = 0, raf = 0;
+    var cur = 0, raf = 0, det = p.querySelector(".lev-det");
     function upd() {
       raf = 0;
       var mid = tr.scrollLeft + tr.clientWidth / 2, bd = 1e9;
@@ -27,6 +27,10 @@
       });
       shots.forEach(function (s, i) { s.classList.toggle("mid", i === cur); });
       if (ct) ct.textContent = (cur + 1) + " / " + shots.length;
+      if (det && det.dataset.i !== String(cur)) {
+        var tp = shots[cur].querySelector("template");
+        if (tp) { det.dataset.i = cur; det.firstElementChild.innerHTML = tp.innerHTML; }
+      }
     }
     function go(k) {
       var i = Math.max(0, Math.min(shots.length - 1, cur + k));
@@ -83,28 +87,24 @@
     box.showModal();
   }
 
-  /* Repères latéraux et projet actif */
-  var side = document.createElement("nav");
-  side.className = "lev-side";
-  side.setAttribute("aria-label", fr ? "Produits" : "Products");
-  side.innerHTML = panels.map(function (p) {
-    return '<a href="#' + p.id + '" aria-label=""><i></i></a>';
-  }).join("");
-  Array.prototype.forEach.call(side.children, function (a, i) {
-    a.setAttribute("aria-label", panels[i].querySelector("h2").textContent);
-  });
-  document.body.appendChild(side);
-  var links = side.children;
+  /* En-tête sombre au-dessus de la vitrine ; onglets de l'accueil */
+  var head = document.querySelector(".h");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".lev-tabs a"));
+  function hdk() {
+    if (!head) return;
+    var r = lev.getBoundingClientRect(), hb = head.getBoundingClientRect().bottom;
+    head.classList.toggle("h-dk", r.top <= hb + 1 && r.bottom > hb);
+  }
+  window.addEventListener("scroll", hdk, { passive: true });
+  hdk();
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (e.isIntersecting && e.intersectionRatio > 0.5) {
-        var i = panels.indexOf(e.target);
-        panels.forEach(function (p, j) { p.classList.toggle("on", j === i); });
-        for (var k = 0; k < links.length; k++) links[k].setAttribute("aria-current", k === i ? "true" : "false");
-      }
+      if (!e.isIntersecting) return;
+      var i = panels.indexOf(e.target);
+      panels.forEach(function (p, j) { p.classList.toggle("on", j === i); });
+      tabs.forEach(function (t) { t.setAttribute("aria-current", t.getAttribute("href") === "#" + e.target.id ? "true" : "false"); });
     });
-  }, { threshold: [0, 0.5, 1] });
+  }, { rootMargin: "-45% 0px -45% 0px" });
   panels.forEach(function (p) { io.observe(p); });
-  var io2 = new IntersectionObserver(function (es) { side.hidden = !es[0].isIntersecting; });
-  io2.observe(lev);
+  document.querySelectorAll(".lev-end").forEach(function (p) { p.classList.add("on"); });
 })();

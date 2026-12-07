@@ -1,9 +1,11 @@
 /* VinX Labs — vitrine « Lévitation » de l'accueil.
    Un panneau plein écran par produit, toujours sombre, logo géant en dégradé en fond,
    captures en 3D dans un défilement horizontal natif. Défilement vertical aimanté (proximity). */
-html:has(.lev){scroll-snap-type:y proximity}
+html:has(.home .lev){scroll-snap-type:y proximity}
 .lev{background:#0B0E10;color:#E8ECEA;color-scheme:dark}
-.lev-p{position:relative;--hh:60px;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));scroll-margin-top:calc(var(--hh) - 18px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+.lev{--hh:60px}
+.home .lev{--hh:112px}
+.lev-p{position:relative;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));scroll-margin-top:calc(var(--hh) - 18px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
  scroll-snap-align:start;padding:clamp(20px,3vw,40px) var(--pad);
  background:radial-gradient(90% 60% at 50% 112%,var(--c2),transparent 60%),radial-gradient(70% 60% at 50% 35%,var(--b2),var(--b1))}
 .lev-p::after{content:"";position:absolute;inset:0;background:radial-gradient(transparent 55%,rgba(0,0,0,.5));pointer-events:none}
@@ -42,16 +44,55 @@ html:has(.lev){scroll-snap-type:y proximity}
 .lev :focus-visible{outline-color:#fff}
 .lev-soon{justify-content:center;text-align:center}
 .lev-soon .lev-info{justify-content:center}.lev-soon .lev-info>div:first-child{margin:0 auto}
-.lev-side{position:fixed;right:max(1vw,6px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:4px;transition:opacity .3s}
-.lev-side[hidden]{display:flex;opacity:0;pointer-events:none}
-.lev-side a{width:36px;height:36px;display:grid;place-items:center}
-.lev-side a i{width:4px;height:20px;border-radius:2px;background:rgba(255,255,255,.35);transition:.4s;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
-.lev-side a[aria-current=true] i{height:38px;background:#fff}
 .lev-box{border:0;padding:0;background:transparent;max-width:min(94vw,1600px);max-height:92vh}
 .lev-box::backdrop{background:rgba(0,0,0,.85)}
 .lev-box img{display:block;max-width:100%;max-height:86vh;border-radius:10px}
 .lev-box p{color:#fff;text-align:center;margin:10px 0 0}
 .lev-box button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px;cursor:pointer}
 @media (max-width:700px){
- .lev{--sw:82vw}.lev-p{--hh:96px}.lev-track{padding-inline:9vw}
- .lev-ctl{width:100%;justify-content:center}.lev-side{display:none}}
+ .lev{--sw:82vw;--hh:96px}.home .lev{--hh:144px}.lev-track{padding-inline:9vw}
+ .lev-ctl{width:100%;justify-content:center}}
+/* En-tête sombre tant qu'il survole la vitrine */
+.h.h-dk{color-scheme:dark;--bg:#0B0E10;--bg2:#1D2124;--fg:#E8ECEA;--mut:#A8B2AD;--line:#2A3033;border-bottom-color:rgba(255,255,255,.08);color:var(--fg)}
+.h{transition:background-color .4s,color .4s}
+/* Barre d'onglets de l'accueil (remplace les repères latéraux) */
+.lev-tabs{position:sticky;top:60px;z-index:15;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px var(--pad);
+ background:rgba(11,14,16,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.lev-tabs a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:999px;font-size:14px;color:#A8B2AD;transition:background .3s,color .3s}
+.lev-tabs a i{width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.lev-tabs a:hover{text-decoration:none;color:#fff}
+.lev-tabs a[aria-current=true]{background:rgba(255,255,255,.1);color:#fff}
+.lev-intro{position:relative;z-index:2;max-width:760px;padding-top:clamp(8px,2vh,24px)}
+.lev-intro h1{font-size:clamp(28px,3.6vw,44px);color:#fff;max-width:none}
+.lev-intro p{margin:6px 0 0;color:#A8B2AD;font-size:clamp(16px,1.4vw,19px)}
+/* Haut des pages produit */
+.lev-hero .lev-p{justify-content:flex-start}
+.lev-hero .lev-intro{max-width:820px}
+.lev-hero .lev-intro h1{font-size:clamp(34px,5vw,58px)}
+.lev-hero .lev-intro h1 em{color:var(--g1)}
+.lev-hero{--sw:max(300px,min(52vw,620px,calc((100svh - 580px) * 1.6)))}
+.lev-det{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:12px 32px;align-items:center;
+ padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lev-det .k{font-size:13px;color:var(--g1);margin:0 0 4px}
+.lev-det h3{font-size:clamp(18px,1.8vw,22px);color:#fff}
+.lev-det ul{margin:0;padding-left:18px;color:#C9D1CD;font-size:15px}
+@media (max-width:860px){.lev-det{grid-template-columns:1fr}}
+/* Bandeau de fin aux couleurs du produit */
+.obj.lev-end{position:relative;overflow:hidden;color-scheme:dark;--bg2:#1D2124;--fg:#E8ECEA;--mut:#A8B2AD;--line:#2A3033;color:#E8ECEA;border-top:0;
+ background:radial-gradient(80% 90% at 80% 120%,var(--c2),transparent 60%),radial-gradient(70% 80% at 30% 30%,var(--b2),var(--b1))}
+.obj.lev-end>*:not(.lev-logo){position:relative;z-index:1}
+.obj.lev-end .lev-logo{left:78%;top:50%;width:min(60vw,640px);opacity:.22;transform:none}
+.obj.lev-end .btn{background:var(--g1);color:var(--fgb)}
+.obj.lev-end .lnk{color:#fff}
+.obj.lev-end .corner{display:none}
+.lev-x{display:flex;align-items:center;gap:20px;padding:clamp(28px,4vw,48px) var(--pad);background:var(--b1);color:#E8ECEA;border-top:1px solid rgba(255,255,255,.08)}
+.lev-x:hover{text-decoration:none}.lev-x:hover b{text-decoration:underline}
+.lev-x .lg{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.06)}
+.lev-x .lg img,.lev-x .lg .lg-vx{width:38px;color:var(--g1)}
+.lev-x span{color:#A8B2AD;font-size:14px;display:block}.lev-x b{font-size:clamp(20px,2.4vw,28px);color:#fff}
+.lev-x em{margin-left:auto;font-style:normal;font-size:28px;color:var(--g1)}
+.lev-intro h1{-webkit-text-fill-color:currentColor;background:none}
+.home .lev-p:has(.lev-intro){--sw:max(300px,min(50vw,560px,calc((100svh - 600px) * 1.6)))}
+.lev-intro .meta{font-size:13px;margin-top:10px}
+.h.h-dk{background:rgba(11,14,16,.94)}
+@media (max-width:700px){.lev-tabs{top:96px}}
