@@ -22,8 +22,8 @@
         var c = Math.max(-2.5, Math.min(2.5, d)), a = Math.abs(c);
         if (Math.abs(d) < bd) { bd = Math.abs(d); cur = i; }
         var f = s.firstElementChild;
-        f.style.transform = "translateZ(" + (-a * 220) + "px) rotateY(" + (-c * 24) + "deg) rotateZ(" + (c * 3) + "deg)";
-        f.style.filter = "brightness(" + (1 - a * 0.28) + ")";
+        f.style.transform = "translateZ(" + (-a * 300) + "px) rotateY(" + (-c * 30) + "deg)";
+        f.style.setProperty("--dim", Math.min(a * 0.45, 0.75).toFixed(2));
       });
       shots.forEach(function (s, i) { s.classList.toggle("mid", i === cur); });
       if (ct) ct.textContent = (cur + 1) + " / " + shots.length;
